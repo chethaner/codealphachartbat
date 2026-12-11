@@ -1,0 +1,163 @@
+[
+    {
+        "question": "How many tasks do I need to complete?",
+        "phrases": [
+            "minimum number of projects for certificate",
+            "is one project enough",
+            "can I submit only one task",
+            "do I have to do all four",
+            "how do I qualify for a certificate",
+            "internship completion criteria",
+            "two or three tasks",
+            "how many projects for certification"
+        ],
+        "answer": "Complete any two or three of the four AI tasks. The guide says submitting only one task is incomplete and does not qualify for the internship certificate.",
+        "section": "Completion criteria"
+    },
+    {
+        "question": "Which AI projects can I choose?",
+        "phrases": [
+            "list available tasks",
+            "what are the four options",
+            "what projects are available",
+            "show the task list",
+            "what tasks can I do"
+        ],
+        "answer": "The four options are a language translation tool, an FAQ chatbot, AI music generation, and object detection and tracking. You can choose any two or three.",
+        "section": "AI task list"
+    },
+    {
+        "question": "How should I name my GitHub repository?",
+        "phrases": [
+            "repo naming convention",
+            "where do I upload source code",
+            "github repo name format",
+            "what should my repository be called",
+            "where should I put my code"
+        ],
+        "answer": "Upload your complete source code to GitHub and name the repository CodeAlpha_ProjectName. For example, this FAQ chatbot uses CodeAlpha_FAQChatbot.",
+        "section": "Instructions for interns"
+    },
+    {
+        "question": "Where do I submit my project?",
+        "phrases": [
+            "how do I turn in my finished work",
+            "where is the submission form",
+            "send my assignment",
+            "how to submit completed task",
+            "where can I find the submission link",
+            "whatsapp group form"
+        ],
+        "answer": "Submit the completed task through the official submission form shared in your internship WhatsApp group. Follow the instructions in that form.",
+        "section": "Submission details"
+    },
+    {
+        "question": "What should I include in my project video?",
+        "phrases": [
+            "post a demo on linkedin",
+            "video explanation requirements",
+            "where to share project demo",
+            "do I need to record a video",
+            "github link for linkedin project post"
+        ],
+        "answer": "Post a video explanation of your project on LinkedIn and include the link to your GitHub repository.",
+        "section": "Instructions for interns"
+    },
+    {
+        "question": "How do I announce my internship?",
+        "phrases": [
+            "who should I tag on linkedin",
+            "share internship status",
+            "linkedin announcement",
+            "tag CodeAlpha",
+            "post that I started my internship"
+        ],
+        "answer": "Share your internship status on LinkedIn and tag @CodeAlpha.",
+        "section": "Instructions for interns"
+    },
+    {
+        "question": "How can I contact CodeAlpha?",
+        "phrases": [
+            "support email address",
+            "whatsapp phone number",
+            "website address",
+            "contact details",
+            "reach the internship team",
+            "send an email"
+        ],
+        "answer": "The guide lists services@codealpha.tech and services.codealpha@gmail.com for email, +91 9336576683 for WhatsApp, and www.codealpha.tech as the website.",
+        "section": "Contact information"
+    },
+    {
+        "question": "What benefits does the internship offer?",
+        "phrases": [
+            "internship perks",
+            "letter of recommendation",
+            "placement support",
+            "what do interns receive",
+            "offer letter and resume building",
+            "QR verified certificate benefits"
+        ],
+        "answer": "The guide lists an internship offer letter, a QR-verified completion certificate, a unique ID certificate, résumé support, and job or placement support. A letter of recommendation depends on performance.",
+        "section": "Internship perks"
+    },
+    {
+        "question": "When is the project deadline?",
+        "phrases": [
+            "due date",
+            "last date to submit",
+            "how much time do I have",
+            "submission deadline"
+        ],
+        "answer": "The guide asks you to finish within the assigned time frame, but gives no calendar date. Check the deadline communicated for your cohort.",
+        "section": "Instructions for interns"
+    },
+    {
+        "question": "What does the language translation task require?",
+        "phrases": [
+            "task 1",
+            "task one requirements",
+            "translator app features",
+            "google translate api",
+            "source and target languages"
+        ],
+        "answer": "Build an interface for text input and source and target language selection. Send the text to a translation API and display its response. Copy and text-to-speech controls are optional.",
+        "section": "Task 1 · Language translation"
+    },
+    {
+        "question": "How do I build the FAQ chatbot?",
+        "phrases": [
+            "task 2",
+            "task two requirements",
+            "chatbot project requirements",
+            "cosine similarity matching",
+            "natural language processing faq bot"
+        ],
+        "answer": "Collect questions and answers about a topic, preprocess the text, and match each user question to the closest FAQ using cosine similarity or intent matching. Display the matched answer. A chat interface is optional.",
+        "section": "Task 2 · FAQ chatbot"
+    },
+    {
+        "question": "What does the music generation task require?",
+        "phrases": [
+            "task 3",
+            "task three requirements",
+            "train a music model",
+            "midi notes",
+            "lstm rnn gan music"
+        ],
+        "answer": "Collect MIDI music, turn the notes into sequences, and train a deep learning model such as an LSTM or GAN to learn musical patterns. Generate a new sequence, convert it to MIDI, and play or save it as audio.",
+        "section": "Task 3 · Music generation"
+    },
+    {
+        "question": "What does the object tracking task require?",
+        "phrases": [
+            "task 4",
+            "task four requirements",
+            "object detection project",
+            "track objects in video",
+            "opencv yolo sort deep sort"
+        ],
+        "answer": "Read webcam or video frames with OpenCV, detect objects using a pretrained model, and draw bounding boxes. Track objects across frames using an algorithm such as SORT or Deep SORT and display their labels and tracking IDs in real time.",
+        "section": "Task 4 · Detection and tracking"
+    }
+]

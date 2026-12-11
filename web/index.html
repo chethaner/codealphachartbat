@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#183e35">
+    <title>Intern Desk · CodeAlpha FAQ chatbot</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        :root {
+            --ink: #193b32;
+            --green: #173e35;
+            --muted: #596c61;
+            --line: #d6dbcf;
+            --paper: #f7f7ef;
+            --mint: #d8eab3;
+            color-scheme: light
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font: 16px/1.5 "DM Sans", Arial, sans-serif
+        }
+
+        button,
+        input {
+            font: inherit
+        }
+
+        button {
+            cursor: pointer;
+            color: inherit
+        }
+
+        button:focus-visible,
+        input:focus-visible {
+            outline: 3px solid #638648;
+            outline-offset: 3px
+        }
+
+        header {
+            border-bottom: 1px solid var(--line);
+            background: #fcfcf7
+        }
+
+        .bar {
+            max-width: 1120px;
+            margin: auto;
+            padding: 18px 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px
+        }
+
+        .mark {
+            width: 35px;
+            height: 35px;
+            background: var(--green);
+            color: var(--mint);
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            font: 700 21px/1 Georgia, serif
+        }
+
+        .brand {
+            font: 600 24px/1 Georgia, serif;
+            letter-spacing: -1px
+        }
+
+        .divider {
+            height: 20px;
+            border-left: 1px solid var(--line)
+        }
+
+        .small {
+            font-size: 13px;
+            color: var(--muted)
+        }
+
+        main {
+            max-width: 1120px;
+            margin: auto;
+            padding: 34px 30px 28px
+        }
+
+        .hero {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            background: var(--green);
+            color: #fafaf1;
+            border-radius: 18px;
+            padding: 32px 38px;
+            margin-bottom: 24px
+        }
+
+        .eyebrow {
+            font: 600 11px/1.5 "IBM Plex Mono", monospace;
+            letter-spacing: .14em;
+            text-transform: uppercase
+        }
+
+        .hero .eyebrow {
+            color: #c9deab
+        }
+
+        .hero h1 {
+            margin: 9px 0 3px;
+            font: normal clamp(37px, 5vw, 63px)/1.14 "Instrument Serif", Georgia, serif;
+            letter-spacing: -.052em
+        }
+
+        .hero p {
+            margin: 8px 0 0;
+            color: #d9e2d0;
+            font-size: 15px
+        }
+
+        .art {
+            position: absolute;
+            z-index: -1;
+            right: 45px;
+            top: 50%;
+            transform: translateY(-50%) rotate(-10deg);
+            width: 160px;
+            height: 112px
+        }
+
+        .art i {
+            position: absolute;
+            width: 118px;
+            height: 77px;
+            border: 1.5px solid #a3c99f;
+            border-radius: 20px 20px 20px 3px;
+            background: var(--green)
+        }
+
+        .art i:nth-child(1) {
+            left: 34px;
+            top: 2px
+        }
+
+        .art i:nth-child(2) {
+            left: 17px;
+            top: 17px
+        }
+
+        .art i:last-child {
+            top: 32px;
+            background: #c8dfa6;
+            display: grid;
+            place-items: center;
+            color: var(--green);
+            font: bold 30px Georgia;
+            letter-spacing: 4px
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.8fr) minmax(250px, 1fr);
+            gap: 22px;
+            align-items: start
+        }
+
+        .panel {
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: #fffef9;
+            overflow: hidden
+        }
+
+        .chathead {
+            padding: 16px 22px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .avatar {
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: var(--mint);
+            width: 37px;
+            height: 37px;
+            flex: none;
+            font: italic bold 22px/1 Georgia
+        }
+
+        h2 {
+            font-size: 18px;
+            line-height: 1.3;
+            margin: 0;
+            letter-spacing: -.035em
+        }
+
+        .chathead .small {
+            font-size: 12px
+        }
+
+        .messages {
+            height: 263px;
+            overflow: auto;
+            padding: 20px;
+            scroll-behavior: smooth
+        }
+
+        .msg {
+            margin-bottom: 17px
+        }
+
+        .msg:last-child {
+            margin-bottom: 0
+        }
+
+        .author {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--muted);
+            margin: 0 0 5px
+        }
+
+        .bubble {
+            display: inline-block;
+            max-width: 94%;
+            background: #eef1e6;
+            padding: 11px 14px;
+            border-radius: 0 13px 13px;
+            font-size: 15px;
+            overflow-wrap: anywhere
+        }
+
+        .user {
+            text-align: right
+        }
+
+        .user .bubble {
+            background: var(--green);
+            color: white;
+            border-radius: 13px 0 13px 13px
+        }
+
+        .source {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 5px
+        }
+
+        form {
+            margin: 0 18px 17px;
+            border: 1px solid #aab9a6;
+            border-radius: 12px;
+            background: white;
+            display: flex;
+            align-items: center;
+            padding: 6px;
+            gap: 6px
+        }
+
+        form:focus-within {
+            border-color: var(--green)
+        }
+
+        input {
+            min-width: 0;
+            flex: 1;
+            padding: 8px;
+            border: 0;
+            background: none;
+            color: var(--ink)
+        }
+
+        .send {
+            border: 0;
+            border-radius: 8px;
+            background: var(--green);
+            color: white;
+            width: 38px;
+            height: 38px;
+            font-size: 23px;
+            line-height: 1
+        }
+
+        .send:disabled {
+            opacity: .5
+        }
+
+        aside {
+            padding: 23px 22px
+        }
+
+        aside .eyebrow {
+            color: var(--muted);
+            margin-bottom: 7px
+        }
+
+        aside h2 {
+            font: normal 27px/1.15 Georgia, serif;
+            letter-spacing: -.045em;
+            margin: 0 0 15px
+        }
+
+        .question {
+            width: 100%;
+            background: transparent;
+            border: 0;
+            border-top: 1px solid var(--line);
+            padding: 12px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            text-align: left;
+            font-size: 14px;
+            line-height: 1.4
+        }
+
+        .question:hover,
+        .more:hover {
+            text-decoration: underline
+        }
+
+        .arrow {
+            font-size: 18px;
+            color: #67805d
+        }
+
+        .more {
+            background: none;
+            border: 0;
+            font-size: 13px;
+            font-weight: bold;
+            padding: 11px 0 0
+        }
+
+        .question:disabled {
+            opacity: .65
+        }
+
+        @media(max-width:760px) {
+            .art {
+                right: 22px;
+                transform: translateY(-50%) rotate(-10deg) scale(.72);
+                transform-origin: right center
+            }
+
+            .hero {
+                padding: 28px
+            }
+
+            .layout {
+                grid-template-columns: minmax(0, 1.5fr) minmax(200px, 1fr);
+                gap: 14px
+            }
+
+            .bar,
+            main {
+                padding-left: 18px;
+                padding-right: 18px
+            }
+
+            .hero p {
+                max-width: 67%
+            }
+        }
+
+        @media(max-width:640px) {
+            .layout {
+                grid-template-columns: 1fr
+            }
+
+            .bar {
+                padding-top: 13px;
+                padding-bottom: 13px
+            }
+
+            .small {
+                font-size: 12px
+            }
+
+            main {
+                padding-top: 18px
+            }
+
+            .hero {
+                padding: 23px;
+                margin-bottom: 14px
+            }
+
+            .hero p {
+                max-width: 78%;
+                font-size: 14px
+            }
+
+            .art {
+                right: -8px;
+                opacity: .4;
+                transform: translateY(-50%) rotate(-10deg) scale(.48)
+            }
+
+            .messages {
+                height: 235px
+            }
+
+            aside {
+                padding: 18px
+            }
+
+            .brand {
+                font-size: 20px
+            }
+
+            .bar {
+                gap: 10px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            .messages {
+                scroll-behavior: auto
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="bar"><span class="mark" aria-hidden="true">i.</span><strong class="brand">Intern Desk</strong><span
+                class="divider"></span><span class="small">CodeAlpha internship guide</span></div>
+    </header>
+    <main>
+        <section class="hero">
+            <div class="eyebrow">Artificial intelligence internship</div>
+            <h1>Ask the intern desk.</h1>
+            <p>Find answers about projects, submissions, and your certificate.</p>
+            <div class="art" aria-hidden="true"><i></i><i></i><i>···</i></div>
+        </section>
+        <div class="layout">
+            <section class="panel" aria-labelledby="chat-title">
+                <div class="chathead"><span class="avatar" aria-hidden="true">i.</span>
+                    <div>
+                        <h2 id="chat-title">FAQ assistant</h2>
+                        <div class="small">Answers from the internship guide</div>
+                    </div>
+                </div>
+                <div id="messages" class="messages" role="log" aria-live="polite" aria-label="Chat messages">
+                    <div class="msg">
+                        <div class="author">Intern Desk</div>
+                        <div class="bubble">Hi! Ask me about the CodeAlpha AI internship, or pick a question from the
+                            FAQ library.</div>
+                    </div>
+                </div>
+                <form id="form"><input id="question" aria-label="Your question" placeholder="Ask a question…"
+                        maxlength="1000" autocomplete="off" required><button class="send" aria-label="Send question"
+                        title="Send question">↑</button></form>
+            </section>
+            <aside class="panel">
+                <div class="eyebrow">FAQ library</div>
+                <h2>Start with a question</h2>
+                <div id="library"></div><button class="more" id="more" aria-expanded="false" aria-controls="library"
+                    hidden>View all questions ↓</button>
+            </aside>
+        </div>
+    </main>
+    <script>
+        const input = document.querySelector('#question');
+        const messages = document.querySelector('#messages');
+        const library = document.querySelector('#library');
+        const more = document.querySelector('#more');
+        const send = document.querySelector('.send');
+        let questions = [], busy = false, expanded = false;
+        function addMessage(body, user = false, source = '') {
+            const row = document.createElement('div');
+            row.className = user ? 'msg user' : 'msg';
+            for (const [name, text] of [['author', user ? 'You' : 'Intern Desk'], ['bubble', body], ['source', source]]) {
+                if (!text) continue;
+                const node = document.createElement('div');
+                node.className = name;
+                node.textContent = text;
+                row.append(node);
+            }
+            messages.append(row);
+            messages.scrollTop = messages.scrollHeight;
+        }
+        async function ask(text) {
+            if (busy || !text.trim()) return;
+            busy = true;
+            send.disabled = true;
+            library.querySelectorAll('button').forEach(button => button.disabled = true);
+            addMessage(text, true);
+            input.value = '';
+            try {
+                const result = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: text }) });
+                if (!result.ok) throw Error();
+                const data = await result.json();
+                addMessage(data.answer, false, data.section ? 'Guide · ' + data.section : '');
+            } catch {
+                addMessage('I couldn’t reach the FAQ service. Please try again.');
+                if (!input.value) input.value = text;
+            } finally {
+                busy = false;
+                send.disabled = false;
+                library.querySelectorAll('button').forEach(button => button.disabled = false);
+            }
+        }
+        function renderLibrary() {
+            library.replaceChildren();
+            for (const q of expanded ? questions : questions.slice(0, 4)) {
+                const button = document.createElement('button');
+                button.className = 'question';
+                button.disabled = busy;
+                button.textContent = q;
+                const icon = document.createElement('span');
+                icon.className = 'arrow'; icon.textContent = '↗'; icon.setAttribute('aria-hidden', 'true');
+                button.append(icon);
+                button.onclick = () => ask(q);
+                library.append(button);
+            }
+            more.hidden = questions.length <= 4;
+            more.textContent = expanded ? 'Show fewer questions ↑' : 'View all questions ↓';
+            more.setAttribute('aria-expanded', String(expanded));
+        }
+        document.getElementById('form').onsubmit = e => { e.preventDefault(); ask(input.value.trim()); };
+        more.onclick = () => { expanded = !expanded; renderLibrary(); };
+        fetch('/api/questions').then(r => { if (!r.ok) throw Error(); return r.json(); }).then(data => { questions = data; renderLibrary(); }).catch(() => { library.textContent = 'Reload the page to try loading the library again.'; });
+    </script>
+</body>
+
+</html>
