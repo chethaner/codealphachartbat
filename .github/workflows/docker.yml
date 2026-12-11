@@ -1,0 +1,27 @@
+name: Docker build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test the container
+        run: |
+          docker build -t codealpha-chatbot .
+          docker run --detach --name codealpha-chatbot -p 127.0.0.1:3000:3000 codealpha-chatbot
+          curl --fail --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:3000/
+          curl --fail --json '{"question":"Is one project enough?"}' http://127.0.0.1:3000/api/chat |
+            jq -e '.section == "Completion criteria"'
+          docker save codealpha-chatbot | gzip > codealpha-chatbot.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: codealpha-chatbot-image
+          path: codealpha-chatbot.tar.gz
