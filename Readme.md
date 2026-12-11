@@ -14,6 +14,13 @@ docker run --rm --name codealpha-chatbot -p 127.0.0.1:3001:3000 codealpha-chatbo
 
 Open http://127.0.0.1:3001 in your browser. The container listens on port 3000.
 
+To use the prebuilt Linux image, open the latest successful [Docker build](https://github.com/chethaner/codealphachartbat/actions/workflows/docker.yml) and download the `codealpha-chatbot-image` artifact. Extract the ZIP, then run these commands from the extracted folder with Docker Desktop in Linux container mode.
+
+```sh
+docker load -i codealpha-chatbot.tar.gz
+docker run --rm --name codealpha-chatbot -p 127.0.0.1:3001:3000 codealpha-chatbot
+```
+
 How matching works
 The examples and answers in faqs.json are based on Artificial Intelligence Tasks & Instructions — CodeAlpha. At startup, scikit-learn lowercases, normalizes accents, tokenizes, filters stop words, and calculates TF-IDF weights for words and pairs of words. Each question is compared with the FAQ questions and example phrasings using cosine similarity. The highest-scoring example supplies the answer when its score reaches 0.32. Otherwise the chatbot asks for a more specific question. Each message is matched independently.
 
